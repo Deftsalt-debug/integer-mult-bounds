@@ -1,6 +1,20 @@
 # Reproducing the result
 
-## Current reviewed checkpoint: #596 with #543
+## Selected checkpoint #799
+
+Read [the selection](../certificates/selected-result.json) first. To check its
+bindings offline, run `make selected-record-check`. For a fresh finite replay,
+use Python 3.11+, a C++17 compiler and Boost headers, then run
+
+```sh
+python3 -m pip install numpy sympy scipy
+make frontier799-verify
+```
+
+The [review](research/community-frontier799-review.md) records the remaining
+assumptions. The following historical instructions refer to earlier checkpoints.
+
+## Historical checkpoint #596 with #543
 
 ```sh
 python3 -m pip install numpy sympy scipy
@@ -315,7 +329,7 @@ The following contributor instructions are retained from PR #39 at
 describe contributor runs, not this integration run. See
 [the integration ledger](research/community-integration.md) for maintainer results.
 
-# Reproducing the current result
+### Reproducing the PR #39 result
 
 Run from the repository root with Python 3.11+, a C++17 compiler supporting
 unsigned 128-bit integers (GCC or Clang), Git, and Make. No third-party

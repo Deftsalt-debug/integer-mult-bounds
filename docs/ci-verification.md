@@ -2,7 +2,17 @@
 
 ## Current selected-family replay
 
-The selected #543 + #626 composition uses `.github/workflows/frontier626.yml`.
+For this snapshot, [frontier799.yml](../.github/workflows/frontier799.yml)
+runs the cold #799 finite replay. See the [selected record](../certificates/selected-result.json)
+and [review](research/community-frontier799-review.md) for scope and assumptions.
+[selection.yml](../.github/workflows/selection.yml) separately checks all records,
+including both manifest layouts represented in the checkpoint set.
+The [generic matrix](../.github/workflows/verify.yml) covers historical constructions,
+tests, patch applications and Lean packages.
+
+## Historical replay through #626
+
+The #543 + #626 composition uses `.github/workflows/frontier626.yml`.
 Its [completed Linux run](https://github.com/CrocSwap/integer-mult-bounds/actions/runs/38317651752)
 passed on 2026-10-13 at commit `ed49217ad6244f1d3bfe4588f122fa861849739c`.
 The [preserved artifact reconciliation](../research/selected626-linux-reconciliation/README.md)
