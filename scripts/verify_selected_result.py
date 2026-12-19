@@ -149,7 +149,7 @@ def main() -> None:
             print(f"PASS {source.name}: {kappa}")
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)
-            # Refuse to overwrite inputs. The build removes only its previous receipt.
+            # Refuse to overwrite inputs. The build stages a fresh receipt.
             with args.output.open("x", encoding="utf-8") as stream:
                 json.dump(receipts, stream, indent=2)
                 stream.write("\n")

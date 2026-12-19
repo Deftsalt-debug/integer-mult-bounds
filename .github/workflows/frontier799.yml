@@ -17,7 +17,7 @@ on:
       - 'Makefile'
       - '.github/workflows/frontier799.yml'
   push:
-    branches: [main]
+    branches: [main, refurbish]
     paths:
       - 'research/e8-bit-p111-tuned/**'
       - 'research/e8-bit-carrier-skeleton/**'
