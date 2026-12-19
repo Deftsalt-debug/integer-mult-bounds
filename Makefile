@@ -588,3 +588,25 @@ frontier741-verify: selected-record-check
 frontier799-verify: selected-record-check
 	@work=$$(mktemp -d "$${TMPDIR:-/tmp}/integer-mult-frontier799.XXXXXX"); \
 	python3 -B scripts/verify_frontier799.py --work "$$work/replay"
+
+# Fast offline publication checks. Keep these separate from the finite replays.
+SELECTION_CODE := scripts/verify_selected_result.py tests/test_selected_inputs.py
+.PHONY: verify-selection lint-selection typecheck-selection test-selection build-selection
+verify-selection: lint-selection typecheck-selection test-selection build-selection
+
+lint-selection:
+	python3 -m ruff check $(SELECTION_CODE)
+	python3 -m ruff format --check $(SELECTION_CODE)
+
+typecheck-selection:
+	python3 -m mypy --strict --explicit-package-bases $(SELECTION_CODE)
+
+test-selection:
+	python3 -B -m unittest discover -s tests -p 'test_selected*.py' -v
+	python3 -B scripts/verify_pr_reconciliation.py
+
+build-selection:
+	@mkdir -p build
+	@set -eu; out=$$(mktemp -d build/selection.XXXXXX); \
+	python3 -B scripts/verify_selected_result.py --all --output "$$out/records.json"; \
+	mv "$$out/records.json" build/selection.json; rmdir "$$out"

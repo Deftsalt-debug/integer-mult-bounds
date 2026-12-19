@@ -12,12 +12,14 @@ on:
       - 'scripts/verify_frontier799*.py'
       - 'tests/test_frontier799_bindings.py'
       - 'scripts/verify_selected_result.py'
+      - 'docs/ci-verification.md'
+      - 'scripts/verify_pr_reconciliation.py'
       - 'certificates/selected-result.json'
       - 'research/community-frontier799-audit/SELECTED-SOURCE.json'
       - 'Makefile'
       - '.github/workflows/frontier799.yml'
   push:
-    branches: [main]
+    branches: [main, refurbish]
     paths:
       - 'research/e8-bit-p111-tuned/**'
       - 'research/e8-bit-carrier-skeleton/**'
@@ -27,6 +29,8 @@ on:
       - 'scripts/verify_frontier799*.py'
       - 'tests/test_frontier799_bindings.py'
       - 'scripts/verify_selected_result.py'
+      - 'docs/ci-verification.md'
+      - 'scripts/verify_pr_reconciliation.py'
       - 'certificates/selected-result.json'
       - 'research/community-frontier799-audit/SELECTED-SOURCE.json'
       - 'Makefile'
