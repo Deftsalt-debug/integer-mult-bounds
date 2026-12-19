@@ -603,6 +603,7 @@ typecheck-selection:
 
 test-selection:
 	python3 -B -m unittest discover -s tests -p 'test_selected*.py' -v
+	python3 -B scripts/verify_pr_reconciliation.py
 
 build-selection:
 	@mkdir -p build

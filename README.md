@@ -17,7 +17,9 @@ Use Python 3.11+ with assertions enabled. From the repository root, choose the c
 | `make frontier799-verify` | Rebuild the selected finite construction, including its ancestry. Requires a C++17 compiler, Boost headers and `python3 -m pip install numpy sympy scipy`. |
 | `make verify` | Run the broader historical arithmetic, producer, patch and test suite. Allow substantial time and disk space. |
 
-[Reproduction guide](docs/reproducibility.md) · [CI coverage](docs/ci-verification.md) · [Historical overview and patches](docs/selection-history.md) · [Review ledger](docs/research/pr-ledger.md) · [Contributing](CONTRIBUTING.md)
+The [#799 replay](.github/workflows/frontier799.yml), [record checks](.github/workflows/selection.yml) and [historical matrix](.github/workflows/verify.yml) run separately. The [older CI guide](docs/ci-verification.md) is evidence pinned to the #626 era.
+
+[Reproduction guide](docs/reproducibility.md) · [Historical overview and patches](docs/selection-history.md) · [Review ledger](docs/research/pr-ledger.md) · [Contributing](CONTRIBUTING.md)
 
 ## Attribution
 

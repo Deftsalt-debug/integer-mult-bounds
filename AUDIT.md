@@ -14,3 +14,7 @@ This fork preserves the community’s conditional integer multiplication result 
 Keep the existing `check(record, root)` and command line. Unify path validation, reject ambiguous inputs and stream source hashing. Add regression fixtures and a deterministic summary build covering both formats. Run those checks alongside upstream CI and give the selected cold replay its own run on this branch. Move the original long-form overview into a linked historical document with working paths and correct the current entry points. Do not change scientific claims, close upstream reviews or publish a release.
 
 Fork maintenance and tests were prepared with OpenAI Codex. The original contributors retain credit for their work.
+
+## Verification finding
+
+The #741 integration record pins the older CI guide by hash. The first replay caught a change to that file. Restored its original bytes and moved the current links to the README. Local reconciliation then passed all 549 ledger entries. The selection checks now run that reconciliation too. All 1,077 gzip streams decoded without errors.
