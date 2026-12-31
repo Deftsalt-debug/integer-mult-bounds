@@ -19,6 +19,8 @@ Use Python 3.11+ with assertions enabled. From the repository root, choose the c
 
 The [#799 replay](.github/workflows/frontier799.yml), [record checks](.github/workflows/selection.yml) and [historical matrix](.github/workflows/verify.yml) run separately. The [older CI guide](docs/ci-verification.md) is evidence pinned to the #626 era.
 
+Open a draft PR to run the full historical matrix on a feature branch. The matrix, publication checks, bit elimination, bit reuse, early reset and graded box checks run on PRs, main and tags. The selected #799 replay keeps its file filters on PRs and main. To run one early, select the branch under **Actions → Run workflow**. A new commit supersedes an unfinished run of the same workflow on the same PR. Other specialist workflows keep their own triggers.
+
 [Reproduction guide](docs/reproducibility.md) · [Historical overview and patches](docs/selection-history.md) · [Review ledger](docs/research/pr-ledger.md) · [Contributing](CONTRIBUTING.md)
 
 ## Attribution

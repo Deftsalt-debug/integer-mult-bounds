@@ -19,7 +19,7 @@ on:
       - 'Makefile'
       - '.github/workflows/frontier799.yml'
   push:
-    branches: [main, refurbish]
+    branches: [main]
     paths:
       - 'research/e8-bit-p111-tuned/**'
       - 'research/e8-bit-carrier-skeleton/**'
@@ -38,6 +38,10 @@ on:
 
 permissions:
   contents: read
+
+concurrency:
+  group: frontier799-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   replay:
