@@ -1,7 +1,6 @@
 """Focused exact controls; full producer reconstruction remains a make target."""
 from collections import Counter
 from copy import deepcopy
-from fractions import Fraction as Q
 from pathlib import Path
 import importlib.util,json,unittest
 from unittest.mock import patch

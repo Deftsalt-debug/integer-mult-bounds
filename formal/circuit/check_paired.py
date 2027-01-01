@@ -51,7 +51,6 @@ support, core = {}, {}
 for n in ins:
     support[n] = 1 << (n - 1); core[n] = point_mask[n - 1]
 remaining = dict(uses)
-expected_out = {}
 by_target = {}
 checked_out = 0
 

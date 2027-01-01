@@ -30,7 +30,7 @@ jobs:
         env:
           CXX: g++
           BOOST_INCLUDE: /usr/include
-        run: python -B scripts/verify_frontier617.py --work "$RUNNER_TEMP/frontier617" --jobs 2
+        run: python -B scripts/checked_replay.py scripts/verify_frontier617.py --work "$RUNNER_TEMP/frontier617" --jobs 2
       - name: Require committed files unchanged
         run: git diff --exit-code
       - uses: actions/upload-artifact@v4

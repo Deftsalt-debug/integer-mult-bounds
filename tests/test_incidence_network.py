@@ -1,6 +1,5 @@
 """Independent scalar, partition and frame checks for rectangle aggregation."""
 from fractions import Fraction as Q
-from itertools import combinations
 from pathlib import Path
 import sys
 import unittest
@@ -64,8 +63,6 @@ class IncidenceNetwork(unittest.TestCase):
         for a,A in enumerate(triples):
             Ap=triples[pi[a]]
             self.assertEqual(len(set(A)&set(Ap))-1,0)
-        m=h**3;dim_E=h;dim_H=(h*h-1)*h
-        self.assertEqual((m-dim_E)+dim_H-(dim_H-dim_E),m)
 
     def test_h46_exact_certificate(self):
         c=certificate();n=counts()

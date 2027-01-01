@@ -8,7 +8,7 @@ The [review](docs/research/community-frontier799-review.md) explains the finite 
 
 ## Reproduce
 
-Use Python 3.11+ with assertions enabled. From the repository root, choose the check you need.
+Use Python 3.11+ with assertions enabled. For historical scripts, use the [checked launcher](docs/reproducibility.md#running-retained-tools). From the repository root, choose the check you need.
 
 | Command | Coverage |
 | --- | --- |

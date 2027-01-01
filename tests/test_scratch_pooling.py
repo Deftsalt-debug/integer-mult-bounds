@@ -19,10 +19,15 @@ class ScratchPooling(unittest.TestCase):
         self.assertLess(Q(c['kappa_upper']),Q(1,2**74))
 
     def test_bad_joins_cannot_improve_best_zero_join_ratio(self):
-        for W in range(3,18):
-            for D in range(1,2*W):
-                for R in range(1,W):
-                    self.assertLessEqual(Q(D-2*R,W-R),Q(D,W))
+        # test_network_research covers the small abstract inputs exhaustively.
+        # Exercise the reported counts across the certificate's finite range.
+        for h in range(39,200):
+            with self.subTest(h=h):
+                p=optimistic_counts(h)
+                W,D=p['W'],p['D']
+                self.assertEqual(p['eta']*p['m'],Q(D,W))
+                for R in (1,W//2,W-1):
+                    self.assertLess(Q(D-2*R,W-R),Q(D,W))
 
 
 if __name__=='__main__':unittest.main()

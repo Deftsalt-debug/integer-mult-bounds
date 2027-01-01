@@ -1,5 +1,4 @@
 """Controls for the positive-frame cloned skip-prefix witness."""
-from fractions import Fraction as Q
 from pathlib import Path
 import importlib.util, struct, unittest
 ROOT = Path(__file__).resolve().parents[1]; HERE = ROOT/'research/positive-skip'

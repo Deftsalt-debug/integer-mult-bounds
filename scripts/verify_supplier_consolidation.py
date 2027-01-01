@@ -51,8 +51,6 @@ def main():
                         'r420-compensation-basis', 'complex-dyadic-lowering',
                         'r420-decoder-sharing', 'r420-target-basis')
             for package in packages:
-                shutil.copytree(ROOT / 'research' / package, root / 'research' / package,
-                                dirs_exist_ok=True, ignore=shutil.ignore_patterns('__pycache__'))
                 args = [sys.executable, '-B', str(root / 'research' / package / 'verify.py')]
                 if a.hosted and package == 'r420-two-block-composition':
                     args.append('--hosted')

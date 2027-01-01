@@ -3,7 +3,6 @@ from copy import deepcopy
 from fractions import Fraction as Q
 from pathlib import Path
 import importlib.util
-import sys
 import unittest
 from unittest.mock import patch
 

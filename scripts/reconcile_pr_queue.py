@@ -208,7 +208,6 @@ def build():
              '| Disposition | Count |', '|---|---:|']
     lines += [f'| {k.replace("_", " ")} | {v} |' for k, v in counts.items()]
     if ending:
-        states = collections.Counter(p['github_state'] for p in result)
         lines += ['', f'The earlier reconciliation closing snapshot had {ending["remaining_from_start"]} starting PRs still open and {ending["open_count"]} total open. '
                   'These are historical counts, not a live queue measurement. Later dispositions are recorded below.']
     if family_paths:

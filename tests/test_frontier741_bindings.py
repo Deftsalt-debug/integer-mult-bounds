@@ -1,7 +1,6 @@
 """Regression checks for binding two actual supplier replays to one assembly."""
 from copy import deepcopy
 import importlib.util
-import json
 from pathlib import Path
 import tarfile
 import tempfile

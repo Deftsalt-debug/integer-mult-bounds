@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
+      - 'scripts/checked_replay.py'
       - 'research/e8-bit-r420/**'
       - 'research/e8-bit-carrier-skeleton/**'
       - 'research/direct-delivery504-global/**'
@@ -27,6 +28,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'scripts/checked_replay.py'
       - 'research/e8-bit-r420/**'
       - 'research/e8-bit-carrier-skeleton/**'
       - 'research/direct-delivery504-global/**'
@@ -75,7 +77,7 @@ jobs:
         env:
           CXX: g++
           BOOST_INCLUDE: /usr/include
-        run: python -B scripts/verify_frontier626.py --work "$RUNNER_TEMP/frontier626" --jobs 2
+        run: python -B scripts/checked_replay.py scripts/verify_frontier626.py --work "$RUNNER_TEMP/frontier626" --jobs 2
       - name: Require committed files unchanged
         run: git diff --exit-code
       - uses: actions/upload-artifact@v4

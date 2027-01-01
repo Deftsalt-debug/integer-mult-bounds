@@ -44,7 +44,6 @@ import sys
 from pathlib import Path
 
 WRITE = re.compile(r'gzip\.compress|GzipFile\(|gzip\.open\([^\n]*[\'"][wax]')
-GZ_PATH = re.compile(r'(\w+)\s*=\s*[^\n]*[\'"][^\'"\n]*\.gz|with_suffix\(\s*[\'"][^\'"\n]*\.gz')
 HASH_CALL = re.compile(r'\b(digest|sha256|sha1)\s*\(')
 COMPARE = re.compile(r'(==|!=)[^\n]*\b\w*(_sha256|_sha1|digest)\b|\b\w*(_sha256|_sha1)\b[^\n]*(==|!=)')
 SKIP_DIRS = {'.git', '.work', '__pycache__', '.venv', 'node_modules', 'site-packages'}
@@ -62,8 +61,6 @@ def classify(path):
     gz_vars = set()
     for line in lines:
         for name in re.findall(r'(\w+)\s*=\s*[^\n]*[\'"][^\'"\n]*\.gz', line):
-            gz_vars.add(name)
-        for name in re.findall(r'(\w+)\s*=\s*[^\n]*with_suffix\(\s*[\'"][^\'"\n]*\.gz', line):
             gz_vars.add(name)
     hashes, evidence = [], []
     for n, line in enumerate(lines, 1):

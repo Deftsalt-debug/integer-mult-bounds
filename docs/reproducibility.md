@@ -14,13 +14,45 @@ make frontier799-verify
 The [review](research/community-frontier799-review.md) records the remaining
 assumptions. The following historical instructions refer to earlier checkpoints.
 
+## Running retained tools
+
+Use `python3 -B scripts/checked_replay.py <script> [arguments...]` for historical
+entry points. Run this from the maintained checkout, including when the script
+is in a separately extracted historical tree. The files in the original
+archives are preserved and direct invocation of those files skips these fixes.
+
+- Keep Python assertions enabled. This includes old PR591 and PR610 receipts,
+  split-centres, provider binding, joint-basis scripts, owner validation and
+  the PR181 verification tools. A disabled assertion can also skip a mutation.
+- The E8 shell verifiers and historical frontier targets check their entire
+  package inventory before any stage runs. Use the original environment and
+  arguments with the launcher. A missing, changed or extra file stops the run.
+  In Actions, select **e8-bit-carrier-skeleton → Run workflow** and choose
+  the package. The standalone R420, P111 and P111-tuned manual workflows
+  are pinned historical records and bypass the launcher's checks.
+- To rebuild a paired cube from the saved arcs, use `--p 12 --out /fresh/output`
+  with neither mode flag. To compare an existing output with a fresh rebuild,
+  point `--out` at that output and add `--check`. Use `--solve-matching` only
+  in a disposable copy of the generator and its data. It rewrites
+  `data/arcs_p12.json` even with a separate `--out`. A rebuild without saved
+  arcs also writes that input. The two mode flags cannot be combined.
+- For `optimize_matching.py` or `verify_parallel.py`, supply a fresh directory
+  outside the checkout to avoid stale results or self-comparisons.
+- Run `check_sinks.py` with a new output filename. The launcher reports KiB on
+  macOS and Linux. When exporting a fresh graph with `paired_cube_producer.py`
+  it refreshes the two post-merge counters from the exported arrays.
+- For cross-version PR535 replays use the maintained
+  `research/post-center-rank4-global/replay_delta.py` and matching sources.
+  Its comparison excludes two display-only fields while preserving exact data.
+  Use the archived script only for unchanged historical environments.
+
 ## Historical checkpoint #596 with #543
 
 ```sh
 python3 -m pip install numpy sympy scipy
 make frontier596-verify
 # Or choose a fresh output directory:
-python3 -B scripts/verify_frontier596.py --work /absolute/new/output --jobs 2
+python3 -B scripts/checked_replay.py scripts/verify_frontier596.py --work /absolute/new/output --jobs 2
 ```
 
 Use Python 3.11+, Make, C++17 and Boost headers; set `CXX` and `BOOST_INCLUDE`
@@ -54,7 +86,7 @@ This checks that emitted wrapper recipes equal the literals proved in Lean.
 It does not discharge all compiler, hosting or analytic hypotheses.
 
 #589's complete tuned package is preserved at `research/e8-bit-p111-tuned`;
-run `bash research/e8-bit-p111-tuned/tune/verify.sh /fresh/output` with the same
+run `python3 -B scripts/checked_replay.py research/e8-bit-p111-tuned/tune/verify.sh /fresh/output` with the same
 Python/C++/Boost dependencies. #555 remains byte-identical at its old location.
 The format-limits and three Leech/Turyn research packages retain their own
 reproduction commands, scopes and dependency lists.

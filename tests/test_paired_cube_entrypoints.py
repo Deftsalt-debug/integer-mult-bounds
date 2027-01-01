@@ -2,7 +2,6 @@
 
 Apache-2.0; maintainer integration with OpenAI Codex assistance.
 """
-import json
 import os
 from pathlib import Path
 import subprocess

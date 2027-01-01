@@ -1,6 +1,5 @@
 from fractions import Fraction as Q
 from pathlib import Path
-from itertools import combinations
 import sys
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
