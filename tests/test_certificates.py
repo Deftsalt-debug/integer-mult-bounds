@@ -1,8 +1,6 @@
 """Regression checks for certificates and patch scope, not for the full theorem."""
 from dataclasses import replace
 from fractions import Fraction as Q
-import hashlib
-import json
 from pathlib import Path
 import sys
 import unittest

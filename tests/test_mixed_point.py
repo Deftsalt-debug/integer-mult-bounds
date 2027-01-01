@@ -1,5 +1,4 @@
 """Scalar, frame and rejection controls for the bounded mixed-point audit."""
-from fractions import Fraction as Q
 from itertools import product
 from pathlib import Path
 from types import SimpleNamespace

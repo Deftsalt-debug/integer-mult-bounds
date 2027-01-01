@@ -1,5 +1,6 @@
 .PHONY: verify note audit-note tuned-note reuse-note incidence-note dag-note shared-point-note paired-note compact-note complex-note ternary-note fetch
 .DEFAULT_GOAL := verify
+CHECKED_REPLAY := python3 -B scripts/checked_replay.py
 
 .PHONY: community-audit-check
 community-audit-check:
@@ -50,17 +51,17 @@ gen4-bank-verify: selected-record-check
 .PHONY: frontier531-verify
 frontier531-verify: selected-record-check
 	@work=$$(mktemp -d "$${TMPDIR:-/tmp}/integer-mult-frontier531.XXXXXX"); \
-	python3 -B scripts/verify_frontier531.py --work "$$work/replay"
+	$(CHECKED_REPLAY) scripts/verify_frontier531.py --work "$$work/replay"
 
 .PHONY: frontier535-verify
 frontier535-verify: selected-record-check
 	@work=$$(mktemp -d "$${TMPDIR:-/tmp}/integer-mult-frontier535.XXXXXX"); \
-	python3 -B scripts/verify_frontier535.py --work "$$work/replay"
+	$(CHECKED_REPLAY) scripts/verify_frontier535.py --work "$$work/replay"
 
 .PHONY: frontier588-verify
 frontier588-verify: selected-record-check
 	@work=$$(mktemp -d "$${TMPDIR:-/tmp}/integer-mult-frontier588.XXXXXX"); \
-	python3 -B scripts/verify_frontier588.py --work "$$work/replay"
+	$(CHECKED_REPLAY) scripts/verify_frontier588.py --work "$$work/replay"
 
 .PHONY: source527-record-check source527-verify
 source527-record-check:
@@ -567,27 +568,27 @@ verify-recycled-bit: recycled-bit-full-verify
 .PHONY: frontier596-verify
 frontier596-verify: selected-record-check
 	@work=$$(mktemp -d "$${TMPDIR:-/tmp}/integer-mult-frontier596.XXXXXX"); \
-	python3 -B scripts/verify_frontier596.py --work "$$work/replay"
+	$(CHECKED_REPLAY) scripts/verify_frontier596.py --work "$$work/replay"
 
 .PHONY: frontier617-verify
 frontier617-verify: selected-record-check
 	@work=$$(mktemp -d "$${TMPDIR:-/tmp}/integer-mult-frontier617.XXXXXX"); \
-	python3 -B scripts/verify_frontier617.py --work "$$work/replay"
+	$(CHECKED_REPLAY) scripts/verify_frontier617.py --work "$$work/replay"
 
 .PHONY: frontier626-verify
 frontier626-verify: selected-record-check
 	@work=$$(mktemp -d "$${TMPDIR:-/tmp}/integer-mult-frontier626.XXXXXX"); \
-	python3 -B scripts/verify_frontier626.py --work "$$work/replay"
+	$(CHECKED_REPLAY) scripts/verify_frontier626.py --work "$$work/replay"
 
 .PHONY: frontier741-verify
 frontier741-verify: selected-record-check
 	@work=$$(mktemp -d "$${TMPDIR:-/tmp}/integer-mult-frontier741.XXXXXX"); \
-	python3 -B scripts/verify_frontier741.py --work "$$work/replay"
+	$(CHECKED_REPLAY) scripts/verify_frontier741.py --work "$$work/replay"
 
 .PHONY: frontier799-verify
 frontier799-verify: selected-record-check
 	@work=$$(mktemp -d "$${TMPDIR:-/tmp}/integer-mult-frontier799.XXXXXX"); \
-	python3 -B scripts/verify_frontier799.py --work "$$work/replay"
+	$(CHECKED_REPLAY) scripts/verify_frontier799.py --work "$$work/replay"
 
 # Fast offline publication checks. Keep these separate from the finite replays.
 SELECTION_CODE := scripts/verify_selected_result.py tests/test_selected_inputs.py

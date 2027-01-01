@@ -11,7 +11,6 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from compact_control_layer import (allocation,ceil_log,repair_bound,
     layer_exponents,parameters,check,certificate)
 from certify import network
-from prepare_layers import guard
 from search_network import log_integer_bounds
 
 

@@ -7,7 +7,6 @@ import sys
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from certify import certify_parameters,network
-from exclusion_circuit import ExclusionCircuit
 from paired_exclusion_circuit import PairedExclusionCircuit
 from paired_network import certificate,circuit,parameters,guard_certificate,KAPPA
 from dag_network import exact_invocation,shared_scalar_model

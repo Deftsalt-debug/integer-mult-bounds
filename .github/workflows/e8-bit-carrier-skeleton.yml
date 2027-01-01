@@ -3,13 +3,25 @@ name: e8-bit-carrier-skeleton
 on:
   pull_request:
     paths:
+      - 'scripts/checked_replay.py'
       - 'research/e8-bit-carrier-skeleton/**'
       - '.github/workflows/e8-bit-carrier-skeleton.yml'
   push:
     paths:
+      - 'scripts/checked_replay.py'
       - 'research/e8-bit-carrier-skeleton/**'
       - '.github/workflows/e8-bit-carrier-skeleton.yml'
   workflow_dispatch:
+    inputs:
+      package:
+        description: E8 package to verify with the checked launcher
+        type: choice
+        default: e8-bit-carrier-skeleton
+        options:
+          - e8-bit-carrier-skeleton
+          - e8-bit-r420
+          - e8-bit-p111
+          - e8-bit-p111-tuned
 
 permissions:
   contents: read
@@ -17,7 +29,9 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: ${{ startsWith(inputs.package, 'e8-bit-p111') && 40 || 30 }}
+    env:
+      PACKAGE: ${{ inputs.package || 'e8-bit-carrier-skeleton' }}
     strategy:
       fail-fast: false
       matrix:
@@ -31,10 +45,16 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Install the Python requirements, a C++17 compiler and the Boost headers
         run: |
-          python -m pip install --disable-pip-version-check -r research/e8-bit-carrier-skeleton/requirements.txt
+          case "$PACKAGE" in
+            e8-bit-carrier-skeleton|e8-bit-r420|e8-bit-p111) script=verify.sh ;;
+            e8-bit-p111-tuned) script=tune/verify.sh ;;
+            *) echo "Unknown E8 package" >&2; exit 2 ;;
+          esac
+          echo "VERIFIER=research/$PACKAGE/$script" >> "$GITHUB_ENV"
+          python -m pip install --disable-pip-version-check -r "research/$PACKAGE/requirements.txt"
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends g++ libboost-dev
-      - name: Verify (rebuild, relaxed and official checkers, mutants, eleven-stage hosted price, assembly, hub controls)
-        run: CXX=g++ bash research/e8-bit-carrier-skeleton/verify.sh "$RUNNER_TEMP/e8-bit-carrier-skeleton"
+      - name: Check the package inventory and run its retained verifier
+        run: CXX=g++ python3 -B scripts/checked_replay.py "$VERIFIER" "$RUNNER_TEMP/$PACKAGE"
       - name: Require committed files to remain unchanged
         run: git diff --exit-code

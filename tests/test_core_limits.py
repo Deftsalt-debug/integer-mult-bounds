@@ -1,11 +1,8 @@
 from itertools import product,combinations
 from pathlib import Path
-from fractions import Fraction as Q
-from math import comb
 import sys,unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from experiments.core_limits import binary_type_bound,dimension_limit,radial_scope,incidence_rigidity,multiplicities
-from experiments.rank_product_core import binary_factor
 from experiments.single_intersection import rank_of_rows
 
 

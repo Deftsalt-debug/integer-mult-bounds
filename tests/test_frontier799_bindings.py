@@ -1,7 +1,5 @@
 """Reject incomplete X4 phase/admission/price evidence after valid ancestry."""
 from copy import deepcopy
-import importlib.util
-import json
 from pathlib import Path
 import sys
 import tarfile

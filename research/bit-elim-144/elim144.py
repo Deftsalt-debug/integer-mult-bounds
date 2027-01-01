@@ -126,10 +126,6 @@ if __name__ == '__main__':
     def steps(p):
         ds = [S.dim(k) for k in p]
         return [b - a for a, b in zip(ds, ds[1:]) if b > a]
-    def role_children(u):
-        ds = [S.dim(k) for k in S.chain_keys(u)]
-        ch = [b - a for a, b in zip(ds, ds[1:]) if b > a]
-        return ch + ([3 * S.f[u] / 3] if u in chosen else [])
     byT = defaultdict(list)
     for u in cands: byT[S.tid[S.out[u][1]]].append(u)
     elim = set(); stat = Counter(); total = 0.0

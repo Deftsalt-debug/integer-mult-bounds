@@ -1,7 +1,6 @@
 """Independent failure controls for fixed-middle/copied profile composition."""
 from collections import Counter
 from copy import deepcopy
-from fractions import Fraction as Q
 from pathlib import Path
 import importlib.util,json,unittest
 from unittest.mock import patch

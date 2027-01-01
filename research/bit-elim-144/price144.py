@@ -92,7 +92,6 @@ def price(row):
 
 
 if __name__ == '__main__':
-    assert not sys.flags.optimize
     if len(sys.argv) > 1:
         row = json.loads(Path(sys.argv[1]).read_text())
     else:

@@ -1,6 +1,4 @@
 """Corruption and fail-closed controls for the composed finite certificate."""
-from copy import deepcopy
-import importlib.util
 import json
 import os
 from pathlib import Path

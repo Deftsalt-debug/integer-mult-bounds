@@ -1,5 +1,4 @@
 from pathlib import Path
-from fractions import Fraction as Q
 from itertools import combinations
 from collections import Counter
 import sys,unittest

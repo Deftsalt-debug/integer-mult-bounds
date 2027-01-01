@@ -1,6 +1,5 @@
 """Independent scalar, phase and partition checks for complex compression."""
 from fractions import Fraction as Q
-from itertools import combinations
 from pathlib import Path
 import sys
 import unittest
@@ -11,7 +10,6 @@ from binary_phase_frames import (basis, classify, dot, nullspace, residual,
 from complex_compression import (LeaveOneCircuit, assembly_control, counts,
     disjoint_plan, invoke, mask, matching, phase_controls, rectangle_frame,
     saving_bounds, scalar_program, verify_disjoint_partition)
-from incidence_rectangles import rectangles
 
 
 class Linear:
@@ -49,7 +47,6 @@ class ComplexCompression(unittest.TestCase):
 
     def test_local_frames_and_phase_identity(self):
         self.assertTrue(phase_controls(8)['all_local_residual_bases_constructed'])
-        full=tuple(1<<i for i in range(8))
         # A source star, a target star, and a genuine coordinate rectangle.
         examples=[(((0,1,2),),((3,4,5),(3,4,6))),
                   (((3,4,5),(3,4,6)),((0,1,2),)),

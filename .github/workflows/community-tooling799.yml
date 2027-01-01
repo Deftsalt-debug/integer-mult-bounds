@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'scripts/checked_replay.py'
       - 'research/clifford-state-performance/**'
       - 'research/gram-prefix-performance/**'
       - 'research/r420-geometry-cache/**'
@@ -15,6 +16,7 @@ on:
       - '.github/workflows/community-tooling799.yml'
   pull_request:
     paths:
+      - 'scripts/checked_replay.py'
       - 'research/clifford-state-performance/**'
       - 'research/gram-prefix-performance/**'
       - 'research/r420-geometry-cache/**'
@@ -48,7 +50,7 @@ jobs:
           python -I -B -O research/owner-footprint-bitsets/test_masks.py
       - name: Scoped owner optimum and provenance diagnostic
         run: |
-          python -B research/sw4-owner-optimality-validation/replay.py research/sw4-owner-optimality "$RUNNER_TEMP/owner-proof"
+          python -B scripts/checked_replay.py research/sw4-owner-optimality-validation/replay.py research/sw4-owner-optimality "$RUNNER_TEMP/owner-proof"
           python -B research/community-frontier799-audit/check_pr806_trace.py
       - name: Current ledger and archive integrity controls
         run: |

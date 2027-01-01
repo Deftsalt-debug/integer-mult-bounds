@@ -10,7 +10,6 @@
      data; tamper controls (missing redirected update, sign flip) rejected;
   6. #144's own assembly on the reduced row: kappa 4646633/10^10 with the next grid point rejected.
 Usage: python3 research/bit-elim-144/verify.py"""
-import gzip
 import json
 import subprocess
 import sys
@@ -32,7 +31,6 @@ def run(*args):
 
 
 def main():
-    assert not sys.flags.optimize, 'run without -O'
     import price144
     from paired_cube_bit import reconstruct
     r0 = price144.price(reconstruct())
