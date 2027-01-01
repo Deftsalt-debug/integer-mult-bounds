@@ -16,10 +16,12 @@ assumptions. The following historical instructions refer to earlier checkpoints.
 
 ## Running retained tools
 
-Use `python3 -B scripts/checked_replay.py <script> [arguments...]` for historical
-entry points. Run this from the maintained checkout, including when the script
-is in a separately extracted historical tree. The files in the original
-archives are preserved and direct invocation of those files skips these fixes.
+Use `python3 -B scripts/checked_replay.py <script> [arguments...]` for the
+retained Python tools and E8 shell verifiers described below. Shell commands
+require an E8-style `MANIFEST.sha256`. For shell scripts without that inventory,
+follow the package's own instructions. Run the launcher from the maintained
+checkout, even for a script in a separately extracted historical tree.
+Calling an archived script directly skips the launcher's checks.
 
 - Keep Python assertions enabled. This includes old PR591 and PR610 receipts,
   split-centres, provider binding, joint-basis scripts, owner validation and
